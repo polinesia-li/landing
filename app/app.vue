@@ -5,6 +5,7 @@
     <LayoutHeader />
 
     <SectionsHero />
+    <SectionsAbout />
   </main>
 </template>
 
