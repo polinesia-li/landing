@@ -1,0 +1,11 @@
+:root {
+  --ocean-blue: #0f2b4a;
+  --perl-white: #ffffff;
+  --graphite-gray: #5b5b5b;
+
+  --color-accent: var(--ocean-blue);
+  --color-bg: var(--perl-white);
+  --color-text-secondary: var(--graphite-gray);
+  --color-text-primary: var(--ocean-blue);
+  --color-text-inverse: var(--perl-white);
+}

@@ -1,0 +1,37 @@
+<script setup lang="ts">
+type Variant = "primary" | "secondary";
+
+const { variant = "primary" } = defineProps<{
+  variant?: Variant;
+}>();
+</script>
+
+<template>
+  <a href="#" class="button" :class="`button--${variant}`">
+    <slot />
+  </a>
+</template>
+
+<style scoped>
+.button {
+  --button-bg: var(--color-accent);
+  --button-text: var(--color-text-inverse);
+
+  font-family: "EB Garamond";
+  font-size: 2.4rem;
+  font-weight: 500;
+  padding: 1.2rem 2.4rem 1.6rem 2.4rem;
+
+  background-color: var(--button-bg);
+  color: var(--button-text);
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.button--secondary {
+  background-color: var(--button-text);
+  color: var(--button-bg);
+}
+</style>

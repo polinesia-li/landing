@@ -1,0 +1,100 @@
+<template>
+  <section class="hero">
+    <div class="titles">
+      <h1>Polinesia Li</h1>
+      <h2>Подбираю fashion-позиции из Европы под ваш запрос</h2>
+    </div>
+
+    <div class="kv">
+      <NuxtImg preload src="/images/kv.jpg" format="webp" />
+      <UiButton class="btn" :variant="'secondary'">Связаться</UiButton>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.hero {
+  padding: 10rem 1.2rem 1.2rem;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  color: var(--color-accent);
+
+  @media (min-width: 979px) {
+    padding: 16rem 2rem 2rem;
+  }
+  @media (min-width: 767px) {
+    gap: 3.2rem;
+    padding: 20rem 2rem 2rem;
+  }
+}
+.titles {
+  flex: 0 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  @media (min-width: 767px) {
+    gap: 1.2rem;
+  }
+
+  h1 {
+    font-family: "EB Garamond";
+    font-size: 6.4rem;
+    line-height: 80%;
+    letter-spacing: -6%;
+
+    @media (min-width: 1025px) {
+      font-size: 13.6rem;
+    }
+    @media (min-width: 767px) {
+      font-size: 12rem;
+    }
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    font-family: "inter";
+    line-height: 120%;
+    letter-spacing: -2%;
+
+    @media (min-width: 1025px) {
+      font-size: 2rem;
+    }
+    @media (min-width: 767px) {
+      line-height: 140%;
+    }
+  }
+}
+
+.kv {
+  width: 100%;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.btn {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  display: flex;
+  justify-content: center;
+
+  @media (min-width: 767px) {
+    width: fit-content;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+</style>
