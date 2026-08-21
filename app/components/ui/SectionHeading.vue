@@ -22,6 +22,19 @@
   align-items: center;
   width: 100%;
   position: relative;
+  padding: 12rem 2rem 0;
+
+  @media (min-width: 320px) {
+    padding: 8rem 2rem 0;
+  }
+  @media (min-width: 768px) {
+    padding: 8rem 2rem 0;
+    gap: 1.2rem;
+  }
+  @media (min-width: 980px) {
+    padding: 12rem 2rem 0;
+    gap: 16rem;
+  }
 }
 
 .suptitle {
@@ -34,16 +47,34 @@
   }
   @media (min-width: 768px) {
     position: absolute;
+    top: 5.5rem;
+    left: 2rem;
+  }
+  @media (min-width: 980px) {
+    position: absolute;
+    top: 13rem;
   }
 }
 
 .title {
   text-align: center;
+  max-width: 100%;
+
+  @media (min-width: 768px) {
+    max-width: 56rem;
+  }
+  @media (min-width: 980px) {
+    max-width: 60rem;
+  }
+  @media (min-width: 1024px) {
+    max-width: 80rem;
+  }
 }
 
 .wrapper {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1.6rem;
 
   @media (min-width: 768px) {

@@ -6,6 +6,7 @@
 
     <SectionsHero />
     <SectionsAbout />
+    <SectionsSelection />
   </main>
 </template>
 

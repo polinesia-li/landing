@@ -23,7 +23,7 @@ onUnmounted(() => clearInterval(timer));
 
 <template>
   <section class="about">
-    <UiSectionHeading class="titles">
+    <UiSectionHeading>
       <template #suptitle>Обо мне</template>
       <template #title>Подбор fashion-позиций <br />из Европы</template>
       <template #text>
@@ -51,7 +51,6 @@ onUnmounted(() => clearInterval(timer));
 <style scoped>
 .about {
   position: relative;
-  padding: 12rem 2rem 0;
   display: flex;
   flex-direction: column;
   gap: 16rem;
@@ -59,17 +58,6 @@ onUnmounted(() => clearInterval(timer));
 
   @media (min-width: 320px) {
     gap: 3.2rem;
-  }
-  @media (min-width: 320px) {
-    padding: 8rem 2rem 0;
-  }
-  @media (min-width: 768px) {
-    padding: 8rem 2rem 0;
-    gap: 1.2rem;
-  }
-  @media (min-width: 980px) {
-    padding: 12rem 2rem 0;
-    gap: 16rem;
   }
 }
 
@@ -80,6 +68,11 @@ onUnmounted(() => clearInterval(timer));
   width: 31rem;
   text-align: center;
   line-height: 140%;
+  margin-top: 0rem;
+
+  @media (min-width: 980px) {
+    margin-top: 12rem;
+  }
 }
 
 .image_wrapper {
