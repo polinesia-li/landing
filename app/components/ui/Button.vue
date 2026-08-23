@@ -21,6 +21,8 @@ const { variant = "primary" } = defineProps<{
   font-size: 2.4rem;
   font-weight: 500;
   padding: 1.2rem 2.4rem 1.6rem 2.4rem;
+  display: flex;
+  justify-content: center;
 
   background-color: var(--button-bg);
   color: var(--button-text);

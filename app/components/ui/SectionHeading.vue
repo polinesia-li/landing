@@ -28,8 +28,8 @@
     padding: 8rem 2rem 0;
   }
   @media (min-width: 768px) {
-    padding: 8rem 2rem 0;
-    gap: 1.2rem;
+    padding: 12rem 2rem 0;
+    gap: 2.4rem;
   }
   @media (min-width: 980px) {
     padding: 12rem 2rem 0;
@@ -46,13 +46,12 @@
     position: static;
   }
   @media (min-width: 768px) {
-    position: absolute;
-    top: 5.5rem;
-    left: 2rem;
+    position: static;
   }
   @media (min-width: 980px) {
     position: absolute;
     top: 13rem;
+    left: 2rem;
   }
 }
 
@@ -77,7 +76,7 @@
   align-items: center;
   gap: 1.6rem;
 
-  @media (min-width: 768px) {
+  @media (min-width: 980px) {
     gap: 3.2rem;
   }
 }

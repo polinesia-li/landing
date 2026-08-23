@@ -8,7 +8,7 @@
   line-height: 80%;
   letter-spacing: -2%;
   font-family: "EB Garamond";
-  color: var(--color-text-secondary);
+  color: var(--color-text-inactive);
 
   @media (min-width: 320px) {
     font-size: 3.2rem;

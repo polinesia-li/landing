@@ -7,6 +7,8 @@
     <SectionsHero />
     <SectionsAbout />
     <SectionsSelection />
+    <SectionsWork />
+    <SectionsCtaBanner />
   </main>
 </template>
 
