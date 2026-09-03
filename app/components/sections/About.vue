@@ -22,7 +22,7 @@ onUnmounted(() => clearInterval(timer));
 </script>
 
 <template>
-  <section class="about">
+  <section id="about" class="about">
     <UiSectionHeading>
       <template #suptitle>Обо мне</template>
       <template #title>Подбор fashion-позиций <br />из Европы</template>

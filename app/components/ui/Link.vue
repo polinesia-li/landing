@@ -32,4 +32,8 @@ const { variant = "primary" } = defineProps<{
 .link--secondary {
   --link-text: var(--color-text-inverse);
 }
+
+.link--secondary:hover {
+  opacity: 0.5;
+}
 </style>

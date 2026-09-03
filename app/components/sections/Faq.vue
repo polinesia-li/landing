@@ -49,7 +49,7 @@ const faqs = ref<Faq[]>([
 </script>
 
 <template>
-  <section class="faq">
+  <section id="faq" class="faq">
     <div class="faq_wrapper">
       <UiTitleH3 class="faq_title">Вопросы и ответы</UiTitleH3>
 

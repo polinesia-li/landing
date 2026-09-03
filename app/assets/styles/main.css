@@ -43,9 +43,67 @@ html {
 
 body {
   font-size: 1rem;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
   transition: all 0.2s ease-in-out;
+}
+
+/* --- Якорная навигация --- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Запас над целью перехода: шапка фиксированная и перекрыла бы заголовок секции.
+   --header-height проставляет Header.vue по своей фактической высоте.
+   :target в списке намеренно — правило должно выигрывать у любых сбросов. */
+:where(section[id], footer[id]),
+:target {
+  scroll-margin-top: calc(var(--header-height, 6rem) + 2rem);
+}
+
+/* --- Посимвольная заливка заголовков (см. composables/useScrollFill.ts) --- */
+
+/* Регистрация нужна, чтобы значения гарантированно трактовались как числа
+   и имели корректное начальное значение до первого пересчёта прокрутки. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --i {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Раскраска общая для заголовков и прелоадера: span'ы создаёт JS, поэтому
+   правила должны быть глобальными — scoped-атрибут на них не попадает.
+   Цвета читаются из токенов, которые задаёт использующий компонент. */
+.fill_word {
+  white-space: nowrap;
+}
+
+.fill_char {
+  color: color-mix(
+    in oklab,
+    var(--title-to, var(--color-accent))
+      calc(
+        clamp(
+            0,
+            (var(--p) * var(--fill-scale, 1.25) - var(--i)) *
+              var(--fill-sharpness, 4),
+            1
+          ) * 100%
+      ),
+    var(--title-from, var(--color-text-inactive))
+  );
+}
+
+/* Блокировка прокрутки, пока идёт прелоадер */
+html.is-loading {
+  overflow: hidden;
 }

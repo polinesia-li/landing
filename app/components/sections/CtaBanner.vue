@@ -66,7 +66,11 @@
   }
 }
 
+/* Заголовок на тёмном баннере — белый, посимвольной заливки не требует */
 .cta_title {
+  --title-from: var(--color-text-inverse);
+  --title-to: var(--color-text-inverse);
+
   font-size: 3.6rem;
   @media (min-width: 768px) {
     font-size: 6.4rem;

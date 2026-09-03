@@ -1,49 +1,9 @@
 <script setup lang="ts">
-type Link = {
-  id: number;
-  text: string;
-  link: string;
-};
-type Navigation = {
-  title: string;
-  links: Link[];
-};
-const navigation = ref<Navigation[]>([
-  {
-    title: "Документы",
-
-    links: [
-      { id: 0, text: "Публичная оферта", link: "#" },
-      { id: 1, text: "Политика обработки персональных данных", link: "#" },
-      { id: 2, text: "Согласие на обработку персональных данных", link: "#" },
-      {
-        id: 3,
-        text: "Согласие на получение рекламных и информационных сообщений",
-        link: "#",
-      },
-      { id: 4, text: "Согласие на использование файлов cookie", link: "#" },
-    ],
-  },
-  {
-    title: "Навигация",
-
-    links: [
-      { id: 0, text: "Обо мне", link: "#" },
-      { id: 1, text: "Индивидуальный подбор", link: "#" },
-      { id: 2, text: "Как проходит работа", link: "#" },
-      {
-        id: 3,
-        text: "Вопросы",
-        link: "#",
-      },
-      { id: 4, text: "Контакты", link: "#" },
-    ],
-  },
-]);
+import { FOOTER_NAV_ITEMS } from "~/constants/navigation";
 </script>
 
 <template>
-  <footer class="footer">
+  <footer id="contacts" class="footer">
     <LayoutFooterSlider />
 
     <div class="footer_content">
@@ -58,21 +18,25 @@ const navigation = ref<Navigation[]>([
 
         <div class="footer_nav">
           <div
-            v-for="item in navigation"
+            v-for="item in FOOTER_NAV_ITEMS"
             :key="item.title"
             class="footer_nav-item"
           >
             <h4 class="footer_nav-title">{{ item.title }}</h4>
 
-            <ul class="footer_nav-links">
-              <li v-for="link in item.links" :key="link.id">{{ link.text }}</li>
+            <ul class="footer_nav-links" role="list">
+              <li v-for="link in item.links" :key="link.id">
+                <UiLink :to="link.to" variant="secondary">
+                  {{ link.text }}
+                </UiLink>
+              </li>
             </ul>
           </div>
 
           <div>
-            <nuxt-link class="footer_email" to="Lipolinesia@gmail.com"
-              >Lipolinesia@gmail.com</nuxt-link
-            >
+            <a class="footer_email" href="mailto:Lipolinesia@gmail.com">
+              Lipolinesia@gmail.com
+            </a>
           </div>
         </div>
       </div>
@@ -157,22 +121,7 @@ const navigation = ref<Navigation[]>([
 .footer_nav-links {
   display: flex;
   flex-direction: column;
-  margin: 0;
-  padding: 0;
   gap: 1.2rem;
-
-  li {
-    list-style-type: none;
-    font-size: 1.6rem;
-    font-weight: 400;
-    font-family: "inter";
-    cursor: pointer;
-    transition: all 0.2s ease-in;
-
-    &:hover {
-      opacity: 0.5;
-    }
-  }
 }
 
 .footer_nav {

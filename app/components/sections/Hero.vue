@@ -1,7 +1,7 @@
 <template>
   <section class="hero">
     <div class="titles">
-      <h1>Polinesia Li</h1>
+      <h1 data-hero-title>Polinesia Li</h1>
       <h2>Подбираю fashion-позиции из Европы под ваш запрос</h2>
     </div>
 
@@ -56,7 +56,7 @@
 
   h2 {
     font-size: 1.6rem;
-    font-family: "inter";
+    font-family: "Inter";
     line-height: 120%;
     letter-spacing: -2%;
 

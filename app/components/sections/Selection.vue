@@ -1,5 +1,5 @@
 <template>
-  <section class="selection">
+  <section id="selection" class="selection">
     <UiSectionHeading>
       <template #suptitle>Индивидуальный подбор</template>
       <template #title

@@ -115,7 +115,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section class="work">
+  <section id="work" class="work">
     <UiSectionHeading>
       <template #suptitle>Как проходит работа</template>
       <template #title>Помогаю пройти путь от запроса до решения</template>

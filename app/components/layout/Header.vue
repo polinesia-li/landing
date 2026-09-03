@@ -1,21 +1,86 @@
 <script setup lang="ts">
-import { HEADER_NAV_LINKS } from "~/constants/navigation";
+import { NAV_LINKS } from "~/constants/navigation";
 const isOpen = ref<boolean>(false);
 const toggleBurgerMenu = () => {
   isOpen.value = !isOpen.value;
 };
+
+/** Ниже этой отметки шапке разрешено прятаться — у самого верха она всегда видна. */
+const HIDE_AFTER = 120;
+/** Движения мельче этого игнорируем, иначе шапка дёргается от инерции тачпада. */
+const THRESHOLD = 6;
+
+const headerRef = ref<HTMLElement | null>(null);
+const isHidden = ref(false);
+
+let lastY = 0;
+let frame = 0;
+
+/** Высоту отдаём в CSS: от неё считается отступ якорной прокрутки. */
+const measure = () => {
+  const element = headerRef.value;
+  if (!element) return;
+
+  document.documentElement.style.setProperty(
+    "--header-height",
+    element.offsetHeight + "px",
+  );
+};
+
+const update = () => {
+  frame = 0;
+
+  const y = Math.max(window.scrollY, 0);
+  const delta = y - lastY;
+
+  if (Math.abs(delta) < THRESHOLD) return;
+
+  // С открытым меню прятать шапку нельзя — вместе с ней уедет и само меню.
+  isHidden.value = isOpen.value || y < HIDE_AFTER ? false : delta > 0;
+  lastY = y;
+};
+
+const onScroll = () => {
+  if (!frame) frame = requestAnimationFrame(update);
+};
+
+const onResize = () => {
+  measure();
+  onScroll();
+};
+
+onMounted(() => {
+  lastY = Math.max(window.scrollY, 0);
+  measure();
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onResize, { passive: true });
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("resize", onResize);
+  if (frame) cancelAnimationFrame(frame);
+});
 </script>
 
 <template>
-  <header class="header">
+  <header ref="headerRef" class="header" :class="{ 'header--hidden': isHidden }">
     <UiLogo />
-    <LayoutNav :items="HEADER_NAV_LINKS" class="descktop_nav" />
+    <LayoutNav
+      :items="NAV_LINKS"
+      class="descktop_nav"
+      aria-label="Основная навигация"
+    />
 
     <div class="burger">
       <button
         type="button"
         class="burger_btn"
         :class="{ 'burger_btn--active': isOpen }"
+        :aria-expanded="isOpen"
+        :aria-label="isOpen ? 'Закрыть меню' : 'Открыть меню'"
+        aria-controls="mobile-menu"
         @click="toggleBurgerMenu"
       >
         <span /><span />
@@ -25,8 +90,10 @@ const toggleBurgerMenu = () => {
         <LayoutNav
           v-show="isOpen"
           id="mobile-menu"
-          :items="HEADER_NAV_LINKS"
+          :items="NAV_LINKS"
           class="mobile_nav"
+          aria-label="Мобильная навигация"
+          @click="isOpen = false"
         />
       </Transition>
     </div>
@@ -41,15 +108,21 @@ const toggleBurgerMenu = () => {
   align-items: center;
   width: 100%;
   padding: 1.2rem;
-  position: absolute;
-  z-index: 1;
+  position: fixed;
+  z-index: 10;
   top: 0;
+  left: 0;
   background-color: var(--color-bg);
+  transition: transform 0.35s ease;
 
   @media (min-width: 768px) {
     align-items: flex-start;
     padding: 2rem;
   }
+}
+
+.header--hidden {
+  transform: translateY(-100%);
 }
 
 .descktop_nav {

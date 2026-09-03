@@ -75,9 +75,6 @@
     text-decoration: none;
   }
 
-  :target {
-    scroll-margin-block: 5ex;
-  }
 
   @media (prefers-reduced-motion: reduce) {
     *,
