@@ -61,7 +61,54 @@ npm run dev      # dev-сервер на localhost:3000
 npm run build    # production-сборка
 npm run generate # статическая генерация
 npm run preview  # предпросмотр сборки
+npm run start    # запуск production-сборки (node .output/server/index.mjs)
+npm run lint     # линтинг
 ```
+
+Переменные окружения — из `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+---
+
+## Деплой
+
+Режим — SSR на Node (nitro-preset `node-server`). Статическая генерация (`npm run generate`)
+не используется: `@nuxt/image` оптимизирует картинки через IPX в рантайме.
+
+### Обязательное окружение
+
+| Переменная              | Назначение                                                                  |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `NUXT_PUBLIC_SITE_URL`  | Публичный адрес без слеша на конце. Из него собираются `og:url`, `canonical`, `sitemap.xml` и `Sitemap`-директива в `robots.txt` |
+| `PORT` / `HOST`         | Куда слушать за reverse-proxy. По умолчанию `3000` / `0.0.0.0`               |
+
+`NUXT_PUBLIC_SITE_URL` читается и на этапе сборки, и в рантайме — переопределение
+при запуске контейнера работает без пересборки.
+
+### Сборка
+
+**Собирать проект нужно на linux-x64** — той же архитектуре, где он будет запущен.
+`@nuxt/image` вкомпилирует в `.output` нативные бинари `sharp` под платформу сборки:
+`.output`, собранный на Windows или macOS, на linux-сервере не поднимется.
+
+Docker решает это автоматически:
+
+```bash
+docker build -t polinesiali .
+docker run -d --restart unless-stopped --name polinesiali \
+  -p 3000:3000 \
+  -e NUXT_PUBLIC_SITE_URL=https://polinesiali.ru \
+  polinesiali
+```
+
+Без Docker — собирать на сервере (`npm ci && npm run build`) и держать процесс
+под systemd или pm2, не копировать локальный `.output`.
+
+Наверх ставится nginx: TLS, gzip/brotli, редиректы `http→https` и `www→non-www`,
+проксирование на `:3000` с сохранением заголовка `Host` (от него зависит fallback `site.url`).
 
 ---
 
