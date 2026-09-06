@@ -30,14 +30,14 @@ const steps = ref<Step[]>([
 type TrailItem = { id: number; src?: string; x: number; y: number };
 
 const TRAIL_IMAGES = [
-  "/images/work/trail_2.jpg",
-  "/images/work/trail_3.jpg",
-  "/images/work/trail_4.jpg",
-  "/images/work/trail_5.jpg",
-  "/images/work/trail_6.jpg",
-  "/images/work/trail_7.jpg",
-  "/images/work/trail_1.jpg",
-  "/images/work/trail_8.jpg",
+  "/images/work/trail_2.webp",
+  "/images/work/trail_3.webp",
+  "/images/work/trail_4.webp",
+  "/images/work/trail_5.webp",
+  "/images/work/trail_6.webp",
+  "/images/work/trail_7.webp",
+  "/images/work/trail_1.webp",
+  "/images/work/trail_8.webp",
 ];
 
 const STEP_DISTANCE = 140; // px между появлениями

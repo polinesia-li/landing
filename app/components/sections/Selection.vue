@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { CHAT_URL, CTA_GOALS } from "~/constants/contacts";
+</script>
+
 <template>
   <section id="selection" class="selection">
     <UiSectionHeading>
@@ -15,7 +19,9 @@
       <LayoutGalery />
 
       <div class="selection_btn">
-        <UiButton class="btn">Написать</UiButton>
+        <UiButton class="btn" :to="CHAT_URL" :goal="CTA_GOALS.selection">
+          Написать
+        </UiButton>
       </div>
     </div>
   </section>

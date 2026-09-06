@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { CHAT_URL, CTA_GOALS } from "~/constants/contacts";
+</script>
+
 <template>
   <section class="cta">
     <div class="cta_banner">
@@ -9,7 +13,14 @@
         >
       </div>
 
-      <UiButton variant="secondary" class="cta_btn">Написать</UiButton>
+      <UiButton
+        variant="secondary"
+        class="cta_btn"
+        :to="CHAT_URL"
+        :goal="CTA_GOALS.banner"
+      >
+        Написать
+      </UiButton>
     </div>
   </section>
 </template>
@@ -26,7 +37,7 @@
 }
 
 .cta_banner {
-  background-image: url("/images/bg/banner-m.jpg");
+  background-image: url("/images/bg/banner-m.webp");
   background-repeat: no-repeat;
   background-size: cover;
 
@@ -39,7 +50,7 @@
   height: 44rem;
 
   @media (min-width: 768px) {
-    background-image: url("/images/bg/banner.jpg");
+    background-image: url("/images/bg/banner.webp");
     flex-direction: row;
     height: auto;
     padding: 3.2rem;

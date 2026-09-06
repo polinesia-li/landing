@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import { CHAT_URL, CTA_GOALS } from "~/constants/contacts";
+</script>
+
 <template>
   <section class="hero">
     <div class="titles">
@@ -6,8 +10,26 @@
     </div>
 
     <div class="kv">
-      <NuxtImg preload src="/images/kv.jpg" format="webp" />
-      <UiButton class="btn" :variant="'secondary'">Связаться</UiButton>
+      <!-- format не задаём: исходник уже webp, повторное кодирование только
+           раздувает файл. sizes включает нарезку под ширину экрана,
+           width/height задают пропорции и убирают скачок вёрстки. -->
+      <!-- format не задаём: исходник уже webp, повторное кодирование его
+           только раздувает. У sizes каждое значение обязано идти с
+           брейкпоинтом — «100vw» без префикса @nuxt/image трактует как
+           ширину экрана в 1px и нарезает картинку в один пиксель. -->
+      <NuxtImg
+        preload
+        src="/images/kv.webp"
+        sizes="sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
+      />
+      <UiButton
+        class="btn"
+        :to="CHAT_URL"
+        :goal="CTA_GOALS.hero"
+        :variant="'secondary'"
+      >
+        Связаться
+      </UiButton>
     </div>
   </section>
 </template>

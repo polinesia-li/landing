@@ -13,6 +13,25 @@ export default defineNuxtConfig({
     defaultLocale: "ru",
   },
 
+  runtimeConfig: {
+    public: {
+      // Номер счётчика Яндекс.Метрики. Не секрет — он и так виден в разметке,
+      // но вынесен в конфиг, чтобы на стенде можно было подставить пустую
+      // строку через NUXT_PUBLIC_METRIKA_ID и не пачкать статистику.
+      metrikaId: "108770373",
+    },
+  },
+
+  // Nitro отдаёт файлы из public/ без Cache-Control — браузер ходил бы
+  // на сервер при каждом открытии документа. Час с must-revalidate:
+  // повторный клик берётся из кеша, новая редакция расходится быстро.
+  // immutable здесь нельзя — документы обновляются под теми же именами.
+  routeRules: {
+    "/docs/**": {
+      headers: { "cache-control": "public, max-age=3600, must-revalidate" },
+    },
+  },
+
   css: ["~/assets/styles/main.css"],
 
   app: {
@@ -63,12 +82,27 @@ export default defineNuxtConfig({
     },
   },
 
+  // Без ограничений модуль поднимает все сабсеты Google Fonts (греческий,
+  // вьетнамский, latin-ext…) и оба начертания, а объявления @font-face
+  // копируются в стили каждого компонента — так HTML разросся до 400+
+  // @font-face. Оставляем ровно то, что используется в вёрстке.
   fonts: {
+    defaults: {
+      subsets: ["latin", "cyrillic"],
+      styles: ["normal"],
+    },
     families: [
       {
         name: "EB Garamond",
         provider: "google",
         weights: [400, 500, 600],
+      },
+      // Объявлен явно: модуль и сам находит его в CSS, но тогда тянет
+      // веса по умолчанию. В вёрстке нужен только обычный.
+      {
+        name: "Inter",
+        provider: "google",
+        weights: [400],
       },
     ],
   },

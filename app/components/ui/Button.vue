@@ -1,13 +1,39 @@
 <script setup lang="ts">
 type Variant = "primary" | "secondary";
 
-const { variant = "primary" } = defineProps<{
+const {
+  variant = "primary",
+  to,
+  goal = undefined,
+} = defineProps<{
   variant?: Variant;
+  to: string;
+  /** Идентификатор цели Яндекс.Метрики; без него клик не отслеживается. */
+  goal?: string;
 }>();
+
+const isExternal = computed(() => isExternalLink(to));
+
+const { $reachGoal } = useNuxtApp();
+
+/**
+ * Цель уходит до перехода. Это безопасно: внешние ссылки открываются
+ * в новой вкладке, текущая страница остаётся жить, и запрос успевает уйти.
+ */
+const onClick = () => {
+  if (goal) $reachGoal(goal);
+};
 </script>
 
 <template>
-  <a href="#" class="button" :class="`button--${variant}`">
+  <a
+    :href="to"
+    :target="isExternal ? '_blank' : undefined"
+    :rel="isExternal ? 'noopener' : undefined"
+    class="button"
+    :class="`button--${variant}`"
+    @click="onClick"
+  >
     <slot />
   </a>
 </template>

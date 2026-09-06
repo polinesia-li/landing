@@ -1,14 +1,22 @@
 <script setup lang="ts">
 type Variant = "primary" | "secondary";
 
-const { variant = "primary" } = defineProps<{
+const { variant = "primary", to } = defineProps<{
   variant?: Variant;
   to: string;
 }>();
+
+const isExternal = computed(() => isExternalLink(to));
 </script>
 
 <template>
-  <a :href="to" class="link" :class="`link--${variant}`">
+  <a
+    :href="to"
+    :target="isExternal ? '_blank' : undefined"
+    :rel="isExternal ? 'noopener' : undefined"
+    class="link"
+    :class="`link--${variant}`"
+  >
     <slot />
   </a>
 </template>

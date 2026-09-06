@@ -4,13 +4,14 @@ const FILL_DURATION = 1600;
 /** Длительность перелёта надписи на место заголовка первого экрана, мс. */
 const FLIGHT_DURATION = 900;
 /** Предел ожидания загрузки: зависший ресурс не должен запирать страницу навсегда. */
-const MAX_WAIT = 6000;
+const MAX_WAIT = 2000;
 
 // Без JS прелоадер не закрылся бы и запер страницу — прячем его на этот случай.
 useHead({
   noscript: [
     {
-      innerHTML: "<style>.preloader{display:none}html.is-loading{overflow:auto}</style>",
+      innerHTML:
+        "<style>.preloader{display:none}html.is-loading{overflow:auto}</style>",
     },
   ],
 });
@@ -24,7 +25,9 @@ let heroTitle: HTMLElement | null = null;
 const waitForLoad = () =>
   new Promise<void>((resolve) => {
     if (document.readyState === "complete") return resolve();
-    window.addEventListener("load", () => resolve(), { once: true });
+    window.addEventListener("DOMContentLoaded", () => resolve(), {
+      once: true,
+    });
   });
 
 /** Гонит `--p` от 0 к 1 с замедлением к концу. */
@@ -81,7 +84,7 @@ const flyToHeroTitle = (element: HTMLElement) => {
       duration: FLIGHT_DURATION,
       easing: "cubic-bezier(0.65, 0, 0.35, 1)",
       fill: "forwards",
-    },
+    }
   ).finished;
 };
 
@@ -133,7 +136,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div v-if="isVisible" class="preloader" :class="{ 'preloader--flying': isFlying }">
+  <div
+    v-if="isVisible"
+    class="preloader"
+    :class="{ 'preloader--flying': isFlying }"
+  >
     <div class="preloader_bg" />
     <p ref="labelRef" class="preloader_label">Polinesia Li</p>
   </div>

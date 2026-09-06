@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { FOOTER_NAV_ITEMS } from "~/constants/navigation";
+import { SOCIAL_LINKS } from "~/constants/contacts";
 </script>
 
 <template>
@@ -11,9 +12,15 @@ import { FOOTER_NAV_ITEMS } from "~/constants/navigation";
         <div class="footer_logo"><NuxtImg src="/images/footer_logo.svg" /></div>
 
         <div class="footer_links">
-          <UiButton variant="secondary">Telegram</UiButton>
-          <UiButton variant="secondary">Whatsapp</UiButton>
-          <UiButton variant="secondary">Instagram</UiButton>
+          <UiButton
+            v-for="social in SOCIAL_LINKS"
+            :key="social.id"
+            :to="social.to"
+            :goal="social.goal"
+            variant="secondary"
+          >
+            {{ social.text }}
+          </UiButton>
         </div>
 
         <div class="footer_nav">
@@ -57,7 +64,7 @@ import { FOOTER_NAV_ITEMS } from "~/constants/navigation";
 
 <style scoped>
 .footer {
-  background-image: url("/images/bg/footer.jpg");
+  background-image: url("/images/bg/footer.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
