@@ -44,8 +44,7 @@ const accept = () => {
     aria-label="Согласие на использование cookie"
   >
     <p class="cookie_consent-text">
-      Мы используем cookie. Продолжая просмотр, вы соглашаетесь с
-      <a
+      Мы&nbsp;используем cookie. Продолжая просмотр, вы соглашаетесь с&nbsp;<a
         href="/docs/cookies.pdf"
         target="_blank"
         rel="noopener"
@@ -91,7 +90,8 @@ const accept = () => {
 
 .cookie_consent-text {
   font-family: "EB Garamond";
-  font-size: 1.6rem;
+  font-size: 2rem;
+  line-height: 100%;
   max-width: 70ch;
 }
 
