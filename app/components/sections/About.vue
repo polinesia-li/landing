@@ -27,7 +27,7 @@ onUnmounted(() => clearInterval(timer));
       <template #suptitle>Обо мне</template>
       <template #title>Подбор fashion-позиций <br />из Европы</template>
       <template #text>
-        Помогаю находить, подбирать и&nbsp;заказывать одежду, обувь, сумки,
+        Помогаю находить, подбирать и&nbsp;приобретать одежду, обувь, сумки,
         аксессуары, косметику, парфюм и&nbsp;другие fashion-позиции
         из&nbsp;Европы*
       </template>
@@ -49,8 +49,8 @@ onUnmounted(() => clearInterval(timer));
     </div>
 
     <p class="ligal">
-      *Это не&nbsp;интернет-магазин, а&nbsp;персональный доступ
-      к&nbsp;европейскому fashion-рынку под ваш запрос
+      *Polinesia Li оказывает услуги по&nbsp;индивидуальному поиску, подбору
+      и&nbsp;организации приобретения fashion-позиций
     </p>
   </section>
 </template>

@@ -41,7 +41,7 @@ const cards = ref<Card[]>([
     picture_d: "/images/galery/pic_5.webp",
     picture_m: "/images/galery/pic_5-m.webp",
     title: "Premium / luxury-сегмент",
-    text: "Европейские fashion-направления под индивидуальный запрос",
+    text: "Европейские fashion-направления под индивидуальный запрос. Возможность приобретения и доставки зависит от законодательных, таможенных и санкционных ограничений",
   },
   {
     id: 6,
