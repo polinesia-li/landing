@@ -32,6 +32,63 @@ export default defineNuxtConfig({
     },
   },
 
+  nitro: {
+    hooks: {
+      /**
+       * sharp поставляется отдельным бинарём под каждую пару платформа/libc,
+       * а npm ставит их все: у пакетов @img нет поля `libc`, поэтому отличить
+       * glibc-сборку от musl он не может. Nitro тащит найденное в .output,
+       * и валидатор PaaS отклоняет деплой, встретив несовместимый бинарь
+       * («@img/sharp-libvips-linuxmusl-x64 is incompatible with linux/x64/glibc»).
+       *
+       * Оставляем только бинарь под платформу сборки. Она же и платформа
+       * запуска: PaaS собирает и запускает в одном окружении.
+       */
+      async compiled(nitro) {
+        const { readdir, rm, readFile, writeFile } = await import(
+          "node:fs/promises"
+        );
+        const { join } = await import("node:path");
+
+        // У Node на musl-системах в отчёте нет версии glibc. Проверка
+        // осмысленна только на Linux: на Windows и macOS её там нет тоже.
+        const isMusl =
+          process.platform === "linux" &&
+          !process.report?.getReport?.()?.header?.glibcVersionRuntime;
+        const target = isMusl
+          ? `linuxmusl-${process.arch}`
+          : `${process.platform}-${process.arch}`;
+
+        const dir = join(nitro.options.output.serverDir, "node_modules/@img");
+        const dropped = [];
+
+        for (const entry of await readdir(dir).catch(() => [])) {
+          // colour и wasm32 не привязаны к платформе — wasm32 ещё и запасной
+          // путь, если нативный бинарь не загрузится.
+          const portable = entry === "colour" || entry.endsWith("wasm32");
+          if (portable || entry.includes(target)) continue;
+
+          await rm(join(dir, entry), { recursive: true, force: true });
+          dropped.push(`@img/${entry}`);
+        }
+
+        if (!dropped.length) return;
+
+        // Пакеты перечислены ещё и в манифесте — иначе PaaS будет искать
+        // удалённое как обязательную зависимость.
+        const manifest = join(nitro.options.output.serverDir, "package.json");
+        const pkg = JSON.parse(await readFile(manifest, "utf8"));
+        for (const name of dropped) delete pkg.dependencies?.[name];
+        await writeFile(manifest, `${JSON.stringify(pkg, null, 2)}
+`);
+
+        console.info(
+          `[sharp] оставлен бинарь под ${target}, удалено лишних: ${dropped.length}`,
+        );
+      },
+    },
+  },
+
   css: ["~/assets/styles/main.css"],
 
   app: {
