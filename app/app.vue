@@ -29,4 +29,5 @@ useSeoMeta({
 
 <template>
   <NuxtPage />
+  <LayoutCookieConsent />
 </template>

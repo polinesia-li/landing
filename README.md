@@ -85,8 +85,12 @@ cp .env.example .env
 | `NUXT_PUBLIC_SITE_URL`  | Публичный адрес без слеша на конце. Из него собираются `og:url`, `canonical`, `sitemap.xml` и `Sitemap`-директива в `robots.txt` |
 | `PORT` / `HOST`         | Куда слушать за reverse-proxy. По умолчанию `3000` / `0.0.0.0`               |
 
-`NUXT_PUBLIC_SITE_URL` читается и на этапе сборки, и в рантайме — переопределение
-при запуске контейнера работает без пересборки.
+`NUXT_PUBLIC_SITE_URL` читается и на этапе сборки, и в рантайме. Для SSR-маршрутов
+переопределение при запуске контейнера работает без пересборки, но `/` собран
+как `prerender: true` (см. `routeRules`) — его HTML запекается прямо во время
+`npm run build`. Поэтому переменную нужно передать и в `docker build` как
+build-arg, иначе `og:image`, `og:url` и `canonical` на главной уедут пустыми,
+и `-e` при `docker run` их уже не исправит.
 
 ### Сборка
 
@@ -97,7 +101,7 @@ cp .env.example .env
 Docker решает это автоматически:
 
 ```bash
-docker build -t polinesiali .
+docker build --build-arg NUXT_PUBLIC_SITE_URL=https://polinesiali.ru -t polinesiali .
 docker run -d --restart unless-stopped --name polinesiali \
   -p 3000:3000 \
   -e NUXT_PUBLIC_SITE_URL=https://polinesiali.ru \

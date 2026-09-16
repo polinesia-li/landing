@@ -5,6 +5,13 @@
 FROM node:22-bookworm-slim AS builder
 WORKDIR /app
 
+# "/" помечен prerender: true — его HTML запекается прямо здесь, на этапе
+# сборки. Если NUXT_PUBLIC_SITE_URL не передать сюда build-arg'ом, og:image,
+# og:url и canonical улетят в статический файл пустыми, и -e при `docker run`
+# это уже не исправит.
+ARG NUXT_PUBLIC_SITE_URL
+ENV NUXT_PUBLIC_SITE_URL=$NUXT_PUBLIC_SITE_URL
+
 # --ignore-scripts отключает postinstall (nuxt prepare) — на этом шаге
 # исходников ещё нет, а `nuxt build` всё равно делает prepare сам.
 COPY package.json package-lock.json ./
