@@ -1,5 +1,37 @@
 <script setup lang="ts">
 import { CHAT_URL, CTA_GOALS } from "~/constants/contacts";
+
+/**
+ * Варианты картинки первого экрана. Один список на разметку и на preload:
+ * если они разойдутся, браузер предзагрузит не тот файл, который потом
+ * возьмёт из srcset, и вместо ускорения выйдет двойная загрузка.
+ */
+const KV_SRC = "/images/kv-1280.webp";
+const KV_SRCSET = [
+  "/images/kv-640.webp 640w",
+  "/images/kv-768.webp 768w",
+  "/images/kv-1024.webp 1024w",
+  "/images/kv-1280.webp 1280w",
+  "/images/kv-1536.webp 1536w",
+  "/images/kv-2048.webp 2048w",
+  "/images/kv.webp 2800w",
+].join(", ");
+const KV_SIZES = "100vw";
+
+// Без preload браузер находит картинку только дойдя до неё в разметке,
+// а это и есть LCP-элемент страницы.
+useHead({
+  link: [
+    {
+      rel: "preload",
+      as: "image",
+      href: KV_SRC,
+      imagesrcset: KV_SRCSET,
+      imagesizes: KV_SIZES,
+      fetchpriority: "high",
+    },
+  ],
+});
 </script>
 
 <template>
@@ -14,17 +46,9 @@ import { CHAT_URL, CTA_GOALS } from "~/constants/contacts";
            подготовлены заранее (scripts/images.mjs): рантайм их не режет,
            браузер по sizes сам берёт подходящий по ширине экрана. -->
       <img
-        src="/images/kv-1280.webp"
-        srcset="
-          /images/kv-640.webp   640w,
-          /images/kv-768.webp   768w,
-          /images/kv-1024.webp 1024w,
-          /images/kv-1280.webp 1280w,
-          /images/kv-1536.webp 1536w,
-          /images/kv-2048.webp 2048w,
-          /images/kv.webp      2800w
-        "
-        sizes="100vw"
+        :src="KV_SRC"
+        :srcset="KV_SRCSET"
+        :sizes="KV_SIZES"
         width="2800"
         height="1098"
         fetchpriority="high"

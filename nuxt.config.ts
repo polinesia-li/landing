@@ -26,7 +26,16 @@ export default defineNuxtConfig({
   // на сервер при каждом открытии документа. Час с must-revalidate:
   // повторный клик берётся из кеша, новая редакция расходится быстро.
   // immutable здесь нельзя — документы обновляются под теми же именами.
+  nitro: {
+    // Прокси платформы ничего не сжимает: HTML и JS приезжали как есть.
+    // Предсжатые копии Nitro отдаёт сам, по Accept-Encoding клиента.
+    compressPublicAssets: { gzip: true, brotli: true },
+  },
+
   routeRules: {
+    // Контент статический — рендерить его на каждый запрос незачем.
+    "/": { prerender: true },
+
     "/docs/**": {
       headers: { "cache-control": "public, max-age=3600, must-revalidate" },
     },
