@@ -1,11 +1,11 @@
 <script setup lang="ts">
 const models = [
-  "/images/models/model_1.png",
-  "/images/models/model_2.png",
-  "/images/models/model_3.png",
-  "/images/models/model_4.png",
-  "/images/models/model_5.png",
-  "/images/models/model_6.png",
+  "/images/models/model_1.webp",
+  "/images/models/model_2.webp",
+  "/images/models/model_3.webp",
+  "/images/models/model_4.webp",
+  "/images/models/model_5.webp",
+  "/images/models/model_6.webp",
 ];
 
 const pair = ref([models[0], models[1]]);
@@ -36,7 +36,14 @@ onUnmounted(() => clearInterval(timer));
     <div class="image_wrapper">
       <div v-for="(src, index) in pair" :key="index" class="model_slot">
         <Transition name="fade">
-          <NuxtImg :key="src" class="model" preload :src="src" format="webp" />
+          <img
+            :key="src"
+            class="model"
+            :src="src"
+            width="615"
+            height="819"
+            decoding="async"
+            alt="">
         </Transition>
       </div>
     </div>

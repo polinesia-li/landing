@@ -4,12 +4,12 @@ type Slide = {
   link: string;
 };
 const sliderImages = ref<Slide[]>([
-  { id: 0, link: "/images/footer_slider/footer_slide-1.jpg" },
-  { id: 1, link: "/images/footer_slider/footer_slide-2.jpg" },
-  { id: 2, link: "/images/footer_slider/footer_slide-3.jpg" },
-  { id: 3, link: "/images/footer_slider/footer_slide-1.jpg" },
-  { id: 4, link: "/images/footer_slider/footer_slide-2.jpg" },
-  { id: 5, link: "/images/footer_slider/footer_slide-3.jpg" },
+  { id: 0, link: "/images/footer_slider/footer_slide-1.webp" },
+  { id: 1, link: "/images/footer_slider/footer_slide-2.webp" },
+  { id: 2, link: "/images/footer_slider/footer_slide-3.webp" },
+  { id: 3, link: "/images/footer_slider/footer_slide-1.webp" },
+  { id: 4, link: "/images/footer_slider/footer_slide-2.webp" },
+  { id: 5, link: "/images/footer_slider/footer_slide-3.webp" },
 ]);
 
 const containerRef = ref(null);
@@ -47,7 +47,12 @@ onMounted(() => {
   <ClientOnly>
     <swiper-container ref="containerRef" :init="false" class="swiper_container">
       <swiper-slide v-for="slide in sliderImages" :key="slide.id">
-        <NuxtImg :src="slide.link" class="slider_image" />
+        <img
+          :src="slide.link"
+          class="slider_image"
+          loading="lazy"
+          decoding="async"
+          alt="">
       </swiper-slide>
     </swiper-container>
   </ClientOnly>

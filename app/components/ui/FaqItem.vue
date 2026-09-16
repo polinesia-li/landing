@@ -24,7 +24,7 @@ const toggleActive = () => {
       <span class="faq_title">{{ title }}</span>
 
       <span class="faq_arrow" :class="{ active: isActive }">
-        <NuxtImg src="/images/arrow.svg" alt="" />
+        <img src="/images/arrow.svg" alt="">
       </span>
     </button>
 

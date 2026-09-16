@@ -8,7 +8,12 @@ const { picture, title, text } = defineProps<{
 
 <template>
   <div class="card">
-    <NuxtImg format="webp" :src="picture" class="card_image" loading="lazy" />
+    <img
+      :src="picture"
+      :alt="title"
+      class="card_image"
+      loading="lazy"
+      decoding="async">
 
     <div class="card_texts">
       <p class="card_title">{{ title }}</p>

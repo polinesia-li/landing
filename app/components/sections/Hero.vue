@@ -10,18 +10,26 @@ import { CHAT_URL, CTA_GOALS } from "~/constants/contacts";
     </div>
 
     <div class="kv">
-      <!-- format не задаём: исходник уже webp, повторное кодирование только
-           раздувает файл. sizes включает нарезку под ширину экрана,
-           width/height задают пропорции и убирают скачок вёрстки. -->
-      <!-- format не задаём: исходник уже webp, повторное кодирование его
-           только раздувает. У sizes каждое значение обязано идти с
-           брейкпоинтом — «100vw» без префикса @nuxt/image трактует как
-           ширину экрана в 1px и нарезает картинку в один пиксель. -->
-      <NuxtImg
-        preload
-        src="/images/kv.webp"
-        sizes="sm:100vw md:100vw lg:100vw xl:100vw 2xl:100vw"
-      />
+      <!-- Картинка первого экрана и главный кандидат в LCP. Варианты
+           подготовлены заранее (scripts/images.mjs): рантайм их не режет,
+           браузер по sizes сам берёт подходящий по ширине экрана. -->
+      <img
+        src="/images/kv-1280.webp"
+        srcset="
+          /images/kv-640.webp   640w,
+          /images/kv-768.webp   768w,
+          /images/kv-1024.webp 1024w,
+          /images/kv-1280.webp 1280w,
+          /images/kv-1536.webp 1536w,
+          /images/kv-2048.webp 2048w,
+          /images/kv.webp      2800w
+        "
+        sizes="100vw"
+        width="2800"
+        height="1098"
+        fetchpriority="high"
+        decoding="async"
+        alt="Подбор одежды и аксессуаров европейских брендов">
       <UiButton
         class="btn"
         :to="CHAT_URL"

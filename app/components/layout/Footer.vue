@@ -9,7 +9,9 @@ import { SOCIAL_LINKS } from "~/constants/contacts";
 
     <div class="footer_content">
       <div class="footer_contacts">
-        <div class="footer_logo"><NuxtImg src="/images/footer_logo.svg" /></div>
+        <div class="footer_logo">
+          <img src="/images/footer_logo.svg" alt="Polinesia Li">
+        </div>
 
         <div class="footer_links">
           <UiButton

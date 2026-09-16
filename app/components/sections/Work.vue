@@ -124,16 +124,16 @@ onUnmounted(() => {
     <div ref="stepsRef" class="steps" @mousemove="onMove" @mouseleave="onLeave">
       <div class="trail" aria-hidden="true">
         <TransitionGroup name="trail">
-          <NuxtImg
+          <img
             v-for="item in trail"
             :key="item.id"
             :src="item.src"
             class="trail_item"
             :style="{ '--x': `${item.x}px`, '--y': `${item.y}px` }"
-            format="webp"
             width="320"
-            alt=""
-          />
+            loading="lazy"
+            decoding="async"
+            alt="">
         </TransitionGroup>
       </div>
       <UiStep
